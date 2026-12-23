@@ -38,6 +38,10 @@
   transition: ease 0.2s all;
   background-color: rgb(68, 72, 87);
   color: #fff;
+  overflow-y: hidden;
+}
+
+.real-menu:hover {
   overflow-y: auto;
 }
 
