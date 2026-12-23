@@ -24,6 +24,7 @@
         --saraswati: #1f6e75;
         --indus: #2e4c7a;
         --punjab: #6c7fb0;
+        --western: #4f8fa8;
         --ganga: #1e6fa6;
         --yamuna: #2b2f5e;
         --sarayu: #9c7a2e;
@@ -327,6 +328,12 @@
         stroke: var(--indus);
         stroke-width: 3.6;
         stroke-dasharray: 1 8;
+      }
+      .river.western {
+        stroke: var(--western);
+        stroke-width: 2.6;
+        stroke-dasharray: 1 7;
+        opacity: 0.95;
       }
       .river.punjab {
         stroke: var(--punjab);
@@ -810,6 +817,17 @@
               >
             </span>
           </label>
+          <label class="legend-item">
+            <input type="checkbox" data-layer="western" checked />
+            <span class="swatch line" style="border-color: #4f8fa8"></span>
+            <span class="legend-label">
+              <b data-i18n="westernTitle">Kabul &amp; Swat Rivers</b>
+              <span data-i18n="westernDesc"
+                >Kabul (Kubha) and Swat (Suvastu), western tributaries of the
+                Indus, meeting near Charsadda</span
+              >
+            </span>
+          </label>
         </div>
         <div class="legend-group">
           <h2 data-i18n="legendMountains">Mountains</h2>
@@ -929,6 +947,7 @@
             <g id="riverBrahmaputra" class="layer-group"></g>
             <g id="riverNarmada" class="layer-group"></g>
             <g id="riverPunjab" class="layer-group"></g>
+            <g id="riverWestern" class="layer-group"></g>
             <g id="mountains" class="layer-group"></g>
             <g id="citiesMaha" class="layer-group"></g>
             <g id="citiesRama" class="layer-group"></g>
@@ -1667,7 +1686,65 @@
             groupEl: g,
           });
         }
+        var kabulRiver = {
+          points: [
+            [68.4, 34.55],
+            [69.17, 34.53],
+            [70.0, 34.45],
+            [70.45, 34.43],
+            [71.0, 34.28],
+            [71.5, 34.2],
+            [71.74, 34.15],
+            [72.0, 34.0],
+            [72.25, 33.85],
+            [72.5, 33.62],
+          ],
+          labelAt: [69.8, 34.46],
+          colorVar: "var(--western)",
+          en: {
+            modern: "Kabul River",
+            old: "Kubha",
+            desc: "Western tributary of the Indus, flowing from Afghanistan past Kabul and Jalalabad; the Rigveda names it Kubha. It joins the Swat near Charsadda (Pushkalavati) and then the Indus near Attock.",
+          },
+          mr: {
+            modern: "काबूल नदी",
+            old: "कुभा",
+            desc: "अफगाणिस्तानातून काबूल व जलालाबादमार्गे वाहणारी सिंधूची पश्चिमेकडील उपनदी; ऋग्वेदात तिचे नाव कुभा आहे. चारसड्डा (पुष्करावती) जवळ स्वात नदीला आणि पुढे अटकजवळ सिंधूला मिळते.",
+          },
+        };
+        var swatRiver = {
+          points: [
+            [72.58, 35.48],
+            [72.45, 35.0],
+            [72.36, 34.78],
+            [72.02, 34.65],
+            [71.85, 34.4],
+            [71.74, 34.17],
+          ],
+          labelAt: [72.4, 34.85],
+          colorVar: "var(--western)",
+          en: {
+            modern: "Swat River",
+            old: "Suvastu",
+            desc: "Flows from the Hindu Kush through the Swat valley (ancient Uddiyana) and joins the Kabul River near Charsadda; the Rigveda names it Suvastu.",
+          },
+          mr: {
+            modern: "स्वात नदी",
+            old: "सुवास्तु",
+            desc: "हिंदुकुशातून स्वात खोऱ्यातून (प्राचीन उद्यान) वाहून चारसड्डाजवळ काबूल नदीला मिळते; ऋग्वेदात तिचे नाव सुवास्तु आहे.",
+          },
+        };
+        [kabulRiver, swatRiver].forEach(function (r) {
+          document.getElementById("riverWestern").appendChild(
+            el("path", {
+              class: "river western",
+              d: pathFromPoints(r.points, false),
+            }),
+          );
+        });
         addRiverMarker(indusRiver, document.getElementById("riverIndus"));
+        addRiverMarker(kabulRiver, document.getElementById("riverWestern"));
+        addRiverMarker(swatRiver, document.getElementById("riverWestern"));
         punjabTributaries.forEach(function (t) {
           addRiverMarker(t, punjabGroup);
         });
@@ -1849,6 +1926,20 @@
               name: "मथुरा",
               loc: "उत्तर प्रदेश",
               desc: "यमुनेकाठी वसलेले, कृष्णाचे जन्मस्थान व शूरसेन प्रदेशाची राजधानी.",
+            },
+          },
+          {
+            lon: 83.01,
+            lat: 25.32,
+            en: {
+              name: "Kashi",
+              loc: "Varanasi, Uttar Pradesh",
+              desc: "Capital of the Kashi kingdom on the Ganga, from whose swayamvara Bhishma carried off Amba, Ambika and Ambalika; one of the oldest living cities.",
+            },
+            mr: {
+              name: "काशी",
+              loc: "वाराणसी, उत्तर प्रदेश",
+              desc: "गंगेकाठील काशी राज्याची राजधानी; येथील स्वयंवरातून भीष्मांनी अंबा, अंबिका व अंबालिका यांना नेले; जगातील सर्वांत प्राचीन जिवंत नगरांपैकी एक.",
             },
           },
           {
@@ -2188,18 +2279,90 @@
 
         var nwCities = [
           {
+            labelDx: -8,
+            labelDy: 4,
+            labelAnchor: "end",
+            lon: 71.2,
+            lat: 33.85,
+            outside: true,
+            en: {
+              name: "Gandhara",
+              loc: "Peshawar valley region, Khyber Pakhtunkhwa, Pakistan",
+              desc: "Kingdom of Shakuni, Duryodhana's maternal uncle, centred on the Peshawar valley; its cities included Pushkalavati and Takshashila.",
+            },
+            mr: {
+              name: "गांधार",
+              loc: "पेशावर खोऱ्याचा प्रदेश, खैबर पख्तुनख्वा, पाकिस्तान",
+              desc: "दुर्योधनाचा मामा शकुनी याचे राज्य, पेशावर खोऱ्यात केंद्रित; पुष्कलावती व तक्षशिला ही यातील प्रमुख नगरे होती.",
+            },
+          },
+          {
+            labelDx: 8,
+            labelDy: -6,
+            lon: 71.74,
+            lat: 34.15,
+            outside: true,
+            en: {
+              name: "Pushkalavati",
+              loc: "Charsadda, Khyber Pakhtunkhwa, Pakistan",
+              desc: "Western capital of Gandhara in the Peshawar valley; tradition links its founding to Pushkala, son of Bharata, Rama's brother.",
+            },
+            mr: {
+              name: "पुष्करावती",
+              loc: "चारसद्दा, खैबर पख्तुनख्वा, पाकिस्तान",
+              desc: "पेशावर खोऱ्यातील गांधारची पश्चिमेकडील राजधानी; परंपरेनुसार रामाचा भाऊ भरत याचा पुत्र पुष्कल याने वसवले.",
+            },
+          },
+          {
+            lon: 71.58,
+            lat: 34.01,
+            outside: true,
+            labelDx: -8,
+            labelDy: 14,
+            labelAnchor: "end",
+            en: {
+              name: "Purushapura",
+              loc: "Peshawar, Khyber Pakhtunkhwa, Pakistan",
+              desc: "Ancient name of Peshawar; the later capital of Gandhara, famed as the Kushan capital under Kanishka.",
+            },
+            mr: {
+              name: "पुरुषपुर",
+              loc: "पेशावर, खैबर पख्तुनख्वा, पाकिस्तान",
+              desc: "पेशावरचे प्राचीन नाव; गांधारची नंतरची राजधानी, कनिष्काच्या कुशाण साम्राज्याची राजधानी म्हणून प्रसिद्ध.",
+            },
+          },
+          {
+            lon: 72.49,
+            lat: 34.0,
+            outside: true,
+            labelDx: 8,
+            labelDy: -6,
+            en: {
+              name: "Udabhandapura",
+              loc: "Hund, Khyber Pakhtunkhwa, Pakistan",
+              desc: "Ancient town on the west bank of the Indus (modern Hund), capital of the Hindu Shahi rulers of Gandhara; also called Ohind or Waihind.",
+            },
+            mr: {
+              name: "उदभांडपुर",
+              loc: "हुंड, खैबर पख्तुनख्वा, पाकिस्तान",
+              desc: "सिंधूच्या पश्चिम तीरावरील प्राचीन नगर (आजचे हुंड), गांधारच्या हिंदू शाही राजांची राजधानी; ओहिंद/वैहिंद या नावांनीही ओळखले जाते.",
+            },
+          },
+          {
+            labelDx: 8,
+            labelDy: 12,
             lon: 72.79,
             lat: 33.74,
             outside: true,
             en: {
-              name: "Gandhara",
+              name: "Takshashila",
               loc: "Taxila, Punjab, Pakistan",
-              desc: "Kingdom of Shakuni, Duryodhana's maternal uncle; its capital Takshashila was a renowned center of learning.",
+              desc: "Ancient city of Gandhara, a renowned centre of learning; tradition links its founding to Taksha, son of Bharata, and the Mahābhārata's Janamejaya held his snake sacrifice here.",
             },
             mr: {
-              name: "गांधार",
+              name: "तक्षशिला",
               loc: "तक्षशिला, पंजाब, पाकिस्तान",
-              desc: "दुर्योधनाचा मामा शकुनी याचे राज्य; राजधानी तक्षशिला हे विद्येचे प्रसिद्ध केंद्र होते.",
+              desc: "गांधारमधील प्राचीन नगर व विद्येचे प्रसिद्ध केंद्र; परंपरेनुसार भरताचा पुत्र तक्ष याने वसवले, आणि महाभारतातील जनमेजयाने येथे सर्पसत्र केले.",
             },
           },
           {
@@ -2298,10 +2461,11 @@
             }
             g.appendChild(el("circle", { cx: xy[0], cy: xy[1], r: 5.5 }));
             var label = el("text", {
-              x: xy[0] + 8,
-              y: xy[1] + 4,
+              x: xy[0] + (c.labelDx !== undefined ? c.labelDx : 8),
+              y: xy[1] + (c.labelDy !== undefined ? c.labelDy : 4),
               class: "city-label",
             });
+            if (c.labelAnchor) label.setAttribute("text-anchor", c.labelAnchor);
             label.textContent = c.en.name;
             g.appendChild(label);
             g.addEventListener("pointerdown", function (e) {
@@ -2336,6 +2500,7 @@
           narmada: document.getElementById("riverNarmada"),
           indus: document.getElementById("riverIndus"),
           punjab: document.getElementById("riverPunjab"),
+          western: document.getElementById("riverWestern"),
           mountains: document.getElementById("mountains"),
           maha: document.getElementById("citiesMaha"),
           rama: document.getElementById("citiesRama"),
@@ -2475,6 +2640,9 @@
             indusTitle: "Indus (Sindhu)",
             indusDesc:
               "Modern Indus, from the ancient Sindhu of Vedic geography — Ladakh to the Arabian Sea",
+            westernTitle: "Kabul &amp; Swat Rivers",
+            westernDesc:
+              "Kabul (Kubha) and Swat (Suvastu), western tributaries of the Indus, meeting near Charsadda",
             punjabTitle: "Punjab Rivers",
             punjabDesc:
               "Sutlej (Shatadru), Beas (Vipasha), Ravi (Iravati, Parushni), Chenab (Chandrabhaga) & Jhelum (Vitasta) — with the Sindhu, the Sapta Sindhu of Vedic texts",
@@ -2527,7 +2695,7 @@
               "रामायणातील अयोध्येची नदी, बिहारमधील छपराजवळ गंगेला मिळणारी",
             godavariTitle: "गोदावरी",
             godavariDesc:
-              "दक्षिण गंगा; नाशिकजवळील त्र्यंबकपासून बंगालच्या उपसागरापर्यंत — रामाची पंचवटी तिच्या काठावर आहे",
+              "दक्षिण गंगा; नाशिकजवळील त्र्यंबकपासून बंगालच्या उपसागरापर्यंत — पंचवटी तिच्या काठावर आहे",
             brahmaputraTitle: "ब्रह्मपुत्रा",
             brahmaputraDesc:
               "संस्कृत ग्रंथांतील लौहित्य — तिबेट (यार्लुंग सांगपो) पासून आसाममार्गे गंगेच्या मुखप्रदेशापर्यंत",
@@ -2545,6 +2713,9 @@
             indusTitle: "सिंधू नदी",
             indusDesc:
               "वैदिक भूगोलातील सिंधू नदी, लडाखपासून अरबी समुद्रापर्यंत",
+            westernTitle: "काबूल व स्वात नद्या",
+            westernDesc:
+              "काबूल (कुभा) व स्वात (सुवास्तु) — सिंधूच्या पश्चिमेकडील उपनद्या, चारसड्डाजवळ एकत्र येतात",
             punjabTitle: "पंजाबच्या नद्या",
             punjabDesc:
               "सतलज (वेद - शुतुद्री पुराण - शतद्रु), बियास (विपाशा), रावी (इरावती, परुष्णी), चिनाब (वेद - असिक्नी पुराण - चंद्रभागा) व झेलम (वितस्ता) — सिंधूसह मिळून वैदिक काळातील सप्तसिंधू",
